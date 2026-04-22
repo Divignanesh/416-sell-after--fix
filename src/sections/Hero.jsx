@@ -64,36 +64,16 @@ export default function Hero() {
           <span className="h-px w-8 bg-accent" />
         </div>
 
-        {/* 416 + Fix2Sell badge */}
-        <div className="relative inline-block mb-2">
-          <span
-            className="font-heading font-black leading-none text-ink select-none"
-            style={{ fontSize: 'clamp(5.5rem, 22vw, 14rem)' }}
-            aria-hidden="true"
-          >
-            416
-          </span>
-          <div
-            className="absolute top-2 right-0 translate-x-1/2 bg-accent text-white rounded-full flex flex-col items-center justify-center shadow-card-lg"
-            style={{ width: 'clamp(3rem, 7vw, 4.2rem)', height: 'clamp(3rem, 7vw, 4.2rem)' }}
-          >
-            <span className="font-heading font-black leading-none" style={{ fontSize: 'clamp(7px, 1.5vw, 11px)' }}>Fix2</span>
-            <span className="font-heading font-black leading-none" style={{ fontSize: 'clamp(7px, 1.5vw, 11px)' }}>Sell</span>
-          </div>
+        {/* Logo image */}
+        <div className="mb-4">
+          <img
+            src="/416logo.png"
+            alt="416 Fix2Sell"
+            style={{ height: 'clamp(200px, 26vw, 260px)', width: 'auto' }}
+            className="mx-auto select-none"
+          />
         </div>
 
-        {/* Tagline */}
-        <div className="flex items-center gap-3 sm:gap-5 mb-1">
-          <span className="h-px w-8 sm:w-14 bg-accent" />
-          <h1 className="font-heading font-black uppercase tracking-[0.22em] text-ink"
-            style={{ fontSize: 'clamp(0.85rem, 3.2vw, 1.5rem)' }}>
-            Sell After You Fix
-          </h1>
-          <span className="h-px w-8 sm:w-14 bg-accent" />
-        </div>
-        <p className="font-heading font-semibold uppercase tracking-[0.35em] text-ink-muted mb-8 text-xs sm:text-sm">
-          — Toronto —
-        </p>
 
         {/* Headline */}
         <p className="text-ink-muted max-w-xl mx-auto mb-8 leading-relaxed"

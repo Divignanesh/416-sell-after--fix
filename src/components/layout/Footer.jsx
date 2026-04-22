@@ -72,8 +72,8 @@ export default function Footer() {
 
         {/* Brand col */}
         <div className="lg:col-span-1">
-          <a href="#hero" onClick={(e) => scrollTo(e, '#hero')} className="block mb-4">
-            <Logo size="md" dark />
+          <a href="#hero" onClick={(e) => scrollTo(e, '#hero')} className="inline-block mb-4 bg-white rounded-lg px-3 py-2">
+            <Logo size="md" />
           </a>
           <p className="text-white/60 text-sm leading-relaxed">
             Toronto's pre-sale renovation experts. We fix your home, you sell for more.
@@ -82,6 +82,19 @@ export default function Footer() {
             <a href="https://www.instagram.com/416fix2sell" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-white/50 hover:text-accent transition-colors"><InstagramIcon /></a>
             <a href="https://www.facebook.com/416fix2sell"  target="_blank" rel="noopener noreferrer" aria-label="Facebook"  className="text-white/50 hover:text-accent transition-colors"><FacebookIcon /></a>
             <a href="https://www.linkedin.com/company/416fix2sell" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"  className="text-white/50 hover:text-accent transition-colors"><LinkedInIcon /></a>
+          </div>
+
+          {/* Presented By — MS Realty */}
+          <div className="mt-7 pt-6 border-t border-white/10">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-3">Presented By</p>
+            <div className="inline-flex items-center bg-white rounded-lg px-3 py-2">
+              <img
+                src="https://media.base44.com/images/public/user_693b3d6eb0e4ba4e538e0883/8461a2de0_edc1d778-47c4-4233-a67f-77d17366b2d5.jpeg"
+                alt="MS Realty — Authenticity Is Perpetual"
+                style={{ height: 36, width: 'auto' }}
+              />
+            </div>
+            <p className="text-xs text-white/40 italic mt-2">Authenticity Is Perpetual.</p>
           </div>
         </div>
 
