@@ -7,7 +7,7 @@ function PropertyCard({ property }) {
   const { address, neighbourhood, salePrice, uplift, daysOnMarket, bedsBaths, sqft, services, brokerUrl, image } = property
 
   return (
-    <article className="shrink-0 w-72 sm:w-80 bg-white rounded-lg border border-surface-border shadow-card overflow-hidden group hover:shadow-card-lg transition-shadow duration-200">
+    <article className="shrink-0 w-72 sm:w-80 bg-white rounded-lg border border-surface-border shadow-card overflow-hidden group hover:shadow-card-lg transition-shadow duration-200 flex flex-col">
       {/* Image */}
       <div className="relative overflow-hidden h-44">
         <img
@@ -37,7 +37,7 @@ function PropertyCard({ property }) {
       </div>
 
       {/* Card body */}
-      <div className="p-4">
+      <div className="p-4 flex flex-col flex-1">
         <div className="flex items-end justify-between mb-3">
           <div>
             <p className="text-xs text-ink-muted">Sold for</p>
@@ -51,7 +51,7 @@ function PropertyCard({ property }) {
         </div>
 
         {/* Services applied */}
-        <div className="flex flex-wrap gap-1 mb-4">
+        <div className="flex flex-wrap gap-1 mb-4 flex-1 content-start">
           {services.map((s) => (
             <span key={s} className="text-[10px] bg-accent-light text-accent font-semibold px-2 py-0.5 rounded">
               {s}
@@ -132,12 +132,13 @@ export default function Properties() {
         <div
           ref={trackRef}
           onScroll={updateArrows}
-          className="flex gap-4 overflow-x-auto pb-4 scroll-smooth"
+          className="flex items-stretch gap-4 overflow-x-auto pb-4 scroll-smooth"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {PROPERTIES.map((p, i) => (
             <motion.div
               key={p.id}
+              className="flex"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
