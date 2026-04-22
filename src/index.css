@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global CSS variables (single accent: red) ─────────────────── */
+:root {
+  --accent:       #CC1417;
+  --accent-hover: #A8100F;
+  --accent-light: #FFF0F0;
+  --ink:          #0A0A0A;
+  --ink-soft:     #333333;
+  --ink-muted:    #666666;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F7F7F7;
+  --border:       #E5E5E5;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink-soft);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+
+  /* ── Buttons ──────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-accent text-white font-bold uppercase tracking-widest
+           px-8 py-4 text-sm
+           transition-colors duration-200 hover:bg-accent-hover
+           focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent text-ink font-bold uppercase tracking-widest
+           px-8 py-4 text-sm border-2 border-ink
+           transition-colors duration-200 hover:bg-ink hover:text-white
+           focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2;
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent text-white font-bold uppercase tracking-widest
+           px-8 py-4 text-sm border-2 border-white
+           transition-colors duration-200 hover:bg-white hover:text-ink
+           focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2;
+  }
+
+  /* ── Layout ───────────────────────────────────────── */
+  .section-pad    { @apply py-16 lg:py-24; }
+  .container-wrap { @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  /* ── Typography helpers ───────────────────────────── */
+  .eyebrow {
+    @apply inline-block text-accent text-xs font-bold uppercase tracking-[0.2em] mb-3;
+  }
+
+  .section-title {
+    @apply text-3xl lg:text-4xl font-bold font-heading text-ink leading-tight;
+  }
+
+  .section-sub {
+    @apply text-base text-ink-muted mt-4 max-w-2xl leading-relaxed;
+  }
+
+  /* ── Card ─────────────────────────────────────────── */
+  .card {
+    @apply bg-white border border-surface-border rounded-lg p-6
+           shadow-card hover:shadow-card-lg transition-shadow duration-200;
+  }
+
+  /* ── Divider line ─────────────────────────────────── */
+  .red-rule {
+    @apply inline-block w-12 h-1 bg-accent mb-6;
+  }
+}
+
+/* ── Scrolling ticker ─────────────────────────────────────── */
+.ticker-track {
+  display: inline-flex;
+  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
